@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The engine gates run first and alone. They need no Android SDK and finish in under a minute, so
+  # a broken rule fails the build before anyone waits on an emulator.
+  engine:
+    name: Engine — rules, golden corpus, property sweep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Exact arithmetic
+        run: ./gradlew :core:test
+
+      - name: Inheritance rules, golden corpus and invariants
+        run: ./gradlew :engine:test
+
+      - name: No floating point anywhere in the rule path
+        run: |
+          # A single Double in the engine is enough to make shares stop summing to one. This is
+          # cheap insurance against it creeping back in through a "quick fix".
+          if grep -rnE '\b(Double|Float)\b' core/src/main/kotlin engine/src/main/kotlin \
+               --include='*.kt' | grep -v 'toPercentDisplay' | grep -v '^\s*\*'; then
+            echo "::error::Floating-point type found in the rule path"
+            exit 1
+          fi
+
+      - name: No unfinished rule code
+        run: |
+          if grep -rnE 'TODO|FIXME|XXX' engine/src/main/kotlin --include='*.kt'; then
+            echo "::error::Unfinished marker in engine sources"
+            exit 1
+          fi
+
+  rules-review:
+    name: Flag changes that alter a ruling
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      # A change under engine/rules or to the golden corpus is a change to what the app tells a
+      # family they inherit. Surfacing exactly which rule codes and cases moved is what makes a
+      # domain review possible without reading Kotlin.
+      - name: Summarise rule and corpus changes
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          CHANGED=$(git diff --name-only "$BASE"...HEAD -- \
+            engine/src/main/kotlin/com/zhk/faraid/engine/rules \
+            core/src/main/kotlin/com/zhk/faraid/core/model/RuleCode.kt \
+            testing-fixtures/ docs/rule-catalog.md docs/madhhab-divergence.md || true)
+          if [ -n "$CHANGED" ]; then
+            {
+              echo "### This pull request changes rule behaviour"
+              echo ""
+              echo "It needs sign-off from the rule-domain reviewer as well as an engineer."
+              echo ""
+              echo "**Files:**"
+              echo '```'
+              echo "$CHANGED"
+              echo '```'
+              echo "**Rule codes touched:**"
+              echo '```'
+              git diff "$BASE"...HEAD -- $CHANGED | grep -oE '^[+-].*\b[A-Z][A-Z0-9_]{6,}\b' | \
+                grep -oE '\b[A-Z][A-Z0-9_]{6,}\b' | sort -u || echo "(none)"
+              echo '```'
+              echo "**Golden cases touched:**"
+              echo '```'
+              git diff "$BASE"...HEAD -- testing-fixtures/ | grep -oE 'G-[0-9]+[a-z]?' | sort -u || echo "(none)"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  android:
+    name: Android — lint, unit tests, release build
+    runs-on: ubuntu-latest
+    needs: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Assemble every module
+        run: ./gradlew assembleDebug
+
+      - name: ViewModel tests
+        run: ./gradlew :feature:test
+
+      - name: Lint
+        run: ./gradlew lint
+
+      - name: Room schema is committed
+        run: |
+          # A schema change without its exported JSON means the migration test cannot run and users
+          # would lose saved calculations on update.
+          ./gradlew :data:assembleDebug
+          if [ -n "$(git status --porcelain data/schemas)" ]; then
+            echo "::error::Room schema changed but the exported JSON was not committed"
+            git status --porcelain data/schemas
+            exit 1
+          fi
+
+      - name: Release bundle
+        run: ./gradlew bundleRelease
+
+  instrumented:
+    name: Device — Compose UI, navigation, Room migrations
+    runs-on: ubuntu-latest
+    needs: android
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: ./gradlew connectedDebugAndroidTest

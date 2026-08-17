@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الميراث</string>
+    <string name="go_back">رجوع</string>
+    <string name="splash_arabic">الميراث</string>
+    <string name="splash_latin">Almirath</string>
+    <string name="splash_tagline">الميراث الإسلامي</string>
+    <string name="learn_title">كيف تُحسب الأنصبة</string>
+    <string name="learn_intro">هذه الملاحظات تتبع فهرس القواعد نفسه الذي ينفّذه الحاسب. لا شيء هنا يُولَّد بمعزل عن المحرّك.</string>
+    <string name="learn_topic_of">%1$d من %2$d</string>
+    <string name="learn_1_title">ترتيب ما يحدث</string>
+    <string name="learn_1_body">تُقضى الديون وتجهيز الجنازة أولاً، ثم الوصية في حدود ثلث ما بقي. وما يبقى بعد ذلك هو الذي تُقسمه هذه القواعد. الحاسبة تطلب هذا الرقم النهائي، لا مجموع التركة.</string>
+    <string name="learn_2_title">الفروض والباقي</string>
+    <string name="learn_2_body">لبعض الأقارب نصيب مسمّى في القرآن — النصف والربع والثمن والثلث والثلثان والسدس. وسائرهم يرثون بكونهم أقرب عصبة، فيأخذون ما بقي بعد الفروض. وكثيرون يجمعون الأمرين.</string>
+    <string name="learn_3_title">لماذا قد لا يأخذ أحد شيئاً</string>
+    <string name="learn_3_body">القريب الأقرب يحجب الأبعد تماماً. الابن يحجب أولاد ابنه وكل أخ للمتوفى. والأب يحجب كل أخ وأخت. الحجب ليس سهواً، والتطبيق يسمّي من حجب دائماً.</string>
+    <string name="learn_4_title">حين تزيد الأنصبة على التركة</string>
+    <string name="learn_4_body">قد تبلغ الفروض أكثر من الواحد — نصف الزوج مع ثلثي الأختين سبعة أسداس. بدل قطع أحد، يُنقص كل نصيب بنسبة واحدة. هذا العول، ويرجع إلى قضاء عمر.</string>
+    <string name="learn_5_title">حين تنقص عن التركة</string>
+    <string name="learn_5_body">إن بقي فضل ولم يكن عصبة، يردّه الحنفية والحنابلة على أصحاب الفروض بنسبة أنصبائهم — لا على الزوج. والمالكية والشافعية يصرفونه كلاسيكياً إلى بيت المال.</string>
+    <string name="learn_6_title">حيث تفترق المذاهب</string>
+    <string name="learn_6_body">المذاهب الأربعة تتفق في جلّ هذا. وتفترق في الجد مع الإخوة، وفي ردّ الزائد، وفي حجب الأب لأمّه، وفي المشتركة. يخبرك التطبيق إن كانت مسألتك منها، ويرفض التخمين إن لم يستقر للمذهب جواب واحد.</string>
+</resources>

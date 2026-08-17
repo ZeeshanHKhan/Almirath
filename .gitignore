@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+.kotlin/
+build/
+/local.properties
+/.idea/
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Upload key — never commit. Play rejects a lost key; a leaked key lets someone ship malware as you.
+keystore.properties
+*.jks
+*.keystore
+/keystore/
+
+# Built artifacts
+*.apk
+*.aab
+*.apks
+app/release/

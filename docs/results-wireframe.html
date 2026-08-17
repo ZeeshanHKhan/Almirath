@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fara'id — Results screen wireframe</title>
+<style>
+  :root{
+    --bg:#f6f5f0; --surface:#fff; --surface-low:#f2f1ea; --surface-high:#e8e6dc;
+    --primary:#33691E; --primary-c:#dcedc8; --on-primary-c:#0c2000;
+    --tertiary-c:#ffe0b2; --on-tertiary-c:#3a2500;
+    --error-c:#ffdad4; --on-error-c:#410002;
+    --secondary-c:#e6dcc0; --on-secondary-c:#2a1c00;
+    --outline:#c8c5b8; --muted:#5f5d55; --text:#1b1b17;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14150f; --surface:#1e201a; --surface-low:#24261f; --surface-high:#2c2e26;
+      --primary:#AED581; --primary-c:#2a5000; --on-primary-c:#dcedc8;
+      --tertiary-c:#6f3419; --on-tertiary-c:#ffb59d;
+      --error-c:#5c1710; --on-error-c:#ffdad4;
+      --secondary-c:#5c4300; --on-secondary-c:#e6c878;
+      --outline:#3d3f36; --muted:#a8a79c; --text:#e6e4db; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:70ch}
+  .layout{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .caselist{display:flex;flex-direction:column;gap:8px;position:sticky;top:20px}
+  @media (max-width:900px){.caselist{position:static}}
+  .casebtn{text-align:left;background:var(--surface);border:1px solid var(--outline);
+    border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:.12s}
+  .casebtn:hover{border-color:var(--primary)}
+  .casebtn[aria-pressed="true"]{background:var(--primary-c);color:var(--on-primary-c);border-color:var(--primary)}
+  .casebtn b{display:block;font-size:14px;font-weight:600}
+  .casebtn span{font-size:12px;opacity:.78;display:block;margin-top:2px}
+  .phone{background:var(--surface);border:1px solid var(--outline);border-radius:26px;
+    padding:0 0 22px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+  .appbar{padding:16px 20px;border-bottom:1px solid var(--outline);display:flex;
+    align-items:center;gap:12px;font-weight:600}
+  .appbar .back{color:var(--muted);font-size:19px}
+  .appbar .chip{margin-left:auto;font-size:11px;font-weight:600;background:var(--secondary-c);
+    color:var(--on-secondary-c);padding:3px 9px;border-radius:6px}
+  .body{padding:16px 20px}
+  .banner{border-radius:14px;padding:15px 17px;margin-bottom:20px}
+  .banner b{display:block;margin-bottom:5px;font-size:14.5px}
+  .banner p{margin:0;font-size:12.8px;opacity:.9}
+  .b-ok{background:var(--primary-c);color:var(--on-primary-c)}
+  .b-warn{background:var(--tertiary-c);color:var(--on-tertiary-c)}
+  .sec{font-size:15px;font-weight:650;margin:24px 0 4px}
+  .sec + .secsub{font-size:12.4px;color:var(--muted);margin:0 0 10px}
+  .card{background:var(--surface-low);border-radius:14px;padding:15px 17px;margin-bottom:9px}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .name{font-size:16px;font-weight:620}
+  .ar{font-size:12.5px;color:var(--muted)}
+  .pill{font-size:10.5px;font-weight:650;padding:3px 8px;border-radius:6px;white-space:nowrap;
+    background:var(--secondary-c);color:var(--on-secondary-c)}
+  .pill.exc{background:var(--error-c);color:var(--on-error-c)}
+  .figs{display:flex;justify-content:space-between;align-items:baseline;margin-top:11px}
+  .frac{font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .amt{font-size:15px;font-weight:560}
+  .pct{font-size:12.4px;color:var(--muted)}
+  .bar{height:6px;border-radius:3px;background:var(--surface-high);margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+  .each{font-size:12.4px;margin-top:8px}
+  details{margin-top:9px}
+  summary{cursor:pointer;color:var(--primary);font-size:13px;font-weight:560;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:" \25BE"}
+  details[open] summary::after{content:" \25B4"}
+  .why{font-size:12.8px;margin-top:7px;color:var(--text)}
+  .rules{font-size:11.4px;color:var(--muted);margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}
+  .kv span:first-child{color:var(--muted)}
+  .kv span:last-child{font-weight:560}
+  .trace{font-size:12px;border-top:1px solid var(--outline);padding:8px 0}
+  .trace .h{color:var(--primary);font-size:10.6px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;font-family:ui-monospace,Menlo,monospace}
+  .note{background:var(--surface-high);border-radius:12px;padding:13px 15px;font-size:13px;margin-bottom:18px}
+  .heirchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .heirchip{font-size:11.6px;background:var(--surface-high);padding:3px 9px;border-radius:14px}
+  footer{margin-top:34px;font-size:12.4px;color:var(--muted);max-width:78ch}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fara&#700;id &mdash; results screen</h1>
+  <p class="sub">A clickable wireframe of the screen that matters most. Every number, explanation and
+  rule code below is <strong>real output from the verified engine</strong>, not mocked &mdash; the nine
+  cases were run through <code>DefaultInheritanceCalculator</code> and the results embedded. Estate is
+  $24,000.00 throughout. Follows your system light/dark setting.</p>
+
+  <div class="layout">
+    <div class="caselist" id="caselist" role="group" aria-label="Choose a case"></div>
+    <div class="phone">
+      <div class="appbar"><span class="back">&#8592;</span> Distribution <span class="chip" id="school"></span></div>
+      <div class="body" id="screen"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>What to look at.</strong> Compare cases 4 and 5 &mdash; the same mother and daughter, one
+    school returning the surplus to them and another sending it to the public treasury. Case 3 shows
+    &#703;awl reducing every share proportionally. Case 6 shows exclusion: the brother is listed by name
+    with the reason rather than silently dropped. Case 9 is the app declining to answer a contested
+    configuration, which is a feature, not a failure.
+  </footer>
+</div>
+
+<script>
+const CASES = [{"name": "Wife, 2 sons, 1 daughter", "note": "The ordinary case: spouse takes an eighth, children divide the rest two to one.", "school": "Hanafi", "estate": "24000.00 USD", "heirs": [{"n": "Wife", "a": "زوجة", "c": 1}, {"n": "Son", "a": "ابن", "c": 2}, {"n": "Daughter", "a": "بنت", "c": 1}], "kind": "RESIDUE_DISTRIBUTED", "banner": "The prescribed shares account for 1/8 of the estate. The remaining 7/8 passes to the residuary heirs.", "denominator": "40", "total": "1", "allocations": [{"n": "Wife", "a": "زوجة", "c": 1, "share": "1/8", "pct": 12.5, "amount": "3000.00 USD", "status": "ELIGIBLE_FIXED", "each": "3000.00", "why": "The wife takes one eighth, because the deceased left an inheriting descendant.", "rules": "WIFE_EIGHTH_WITH_DESCENDANT"}, {"n": "Son", "a": "ابن", "c": 2, "share": "7/10", "pct": 70, "amount": "16800.00 USD", "status": "ELIGIBLE_RESIDUARY", "each": "8400.00, 8400.00", "why": "The sons and daughters take the remainder together, each son receiving the share of two daughters.", "rules": "CHILDREN_RESIDUARY_TWO_TO_ONE"}, {"n": "Daughter", "a": "بنت", "c": 1, "share": "7/40", "pct": 17.5, "amount": "4200.00 USD", "status": "ELIGIBLE_RESIDUARY", "each": "4200.00", "why": "The sons and daughters take the remainder together, each son receiving the share of two daughters.", "rules": "CHILDREN_RESIDUARY_TWO_TO_ONE"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 3 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Hanafi. Inheriting descendant: true. Male descendant: true. Male ascendant: false. Siblings counted against the mother: 0."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "WIFE_EIGHTH_WITH_DESCENDANT", "msg": "The wife takes one eighth, because the deceased left an inheriting descendant."}, {"i": 5, "stage": "RESIDUARY", "rule": "CHILDREN_RESIDUARY_TWO_TO_ONE", "msg": "The sons and daughters take the remainder together, each son receiving the share of two daughters."}, {"i": 6, "stage": "SETTLEMENT", "rule": "CHILDREN_RESIDUARY_TWO_TO_ONE", "msg": "Ibn takes 7/10 of the remainder."}, {"i": 7, "stage": "SETTLEMENT", "rule": "CHILDREN_RESIDUARY_TWO_TO_ONE", "msg": "Bint takes 7/40 of the remainder."}, {"i": 8, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 9, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 10, "stage": "EXPLAIN", "rule": "WIFE_EIGHTH_WITH_DESCENDANT", "msg": "Zawjah: 1/8 of the estate, 3000.00 USD."}, {"i": 11, "stage": "EXPLAIN", "rule": "CHILDREN_RESIDUARY_TWO_TO_ONE", "msg": "Ibn: 7/10 of the estate, 16800.00 USD."}, {"i": 12, "stage": "EXPLAIN", "rule": "CHILDREN_RESIDUARY_TWO_TO_ONE", "msg": "Bint: 7/40 of the estate, 4200.00 USD."}]}, {"name": "Husband, mother, father", "note": "ʿUmariyyatayn — the mother takes a third of the remainder, not of the estate.", "school": "Maliki", "estate": "24000.00 USD", "heirs": [{"n": "Husband", "a": "زوج", "c": 1}, {"n": "Father", "a": "أب", "c": 1}, {"n": "Mother", "a": "أم", "c": 1}], "kind": "RESIDUE_DISTRIBUTED", "banner": "The prescribed shares account for 2/3 of the estate. The remaining 1/3 passes to the residuary heirs.", "denominator": "6", "total": "1", "allocations": [{"n": "Husband", "a": "زوج", "c": 1, "share": "1/2", "pct": 50, "amount": "12000.00 USD", "status": "ELIGIBLE_FIXED", "each": "12000.00", "why": "The deceased left no inheriting descendant, so the husband takes one half.", "rules": "HUSBAND_HALF_NO_DESCENDANT"}, {"n": "Father", "a": "أب", "c": 1, "share": "1/3", "pct": 33.33, "amount": "8000.00 USD", "status": "ELIGIBLE_RESIDUARY", "each": "8000.00", "why": "No descendant survives, so the father takes the whole remainder as the nearest male relative.", "rules": "FATHER_RESIDUARY_NO_DESCENDANT"}, {"n": "Mother", "a": "أم", "c": 1, "share": "1/6", "pct": 16.67, "amount": "4000.00 USD", "status": "ELIGIBLE_FIXED", "each": "4000.00", "why": "Only a spouse, the mother and the father survive. Taking a plain one third would leave the mother with more than the father, so under the ruling of ʿUmar she takes one third of the 1/2 that remains after the spouse's share, which is 1/6.", "rules": "MOTHER_THIRD_OF_REMAINDER"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 3 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Maliki. Inheriting descendant: false. Male descendant: false. Male ascendant: true. Siblings counted against the mother: 0."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "The deceased left no inheriting descendant, so the husband takes one half."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "MOTHER_THIRD_OF_REMAINDER", "msg": "Only a spouse, the mother and the father survive. Taking a plain one third would leave the mother with more than the father, so under the ruling of ʿUmar she takes one third of the 1/2 that remains after the spouse's share, which is 1/6."}, {"i": 6, "stage": "RESIDUARY", "rule": "FATHER_RESIDUARY_NO_DESCENDANT", "msg": "No descendant survives, so the father takes the whole remainder as the nearest male relative."}, {"i": 7, "stage": "SETTLEMENT", "rule": "FATHER_RESIDUARY_NO_DESCENDANT", "msg": "Ab takes 1/3 of the remainder."}, {"i": 8, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 9, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 10, "stage": "EXPLAIN", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "Zawj: 1/2 of the estate, 12000.00 USD."}, {"i": 11, "stage": "EXPLAIN", "rule": "FATHER_RESIDUARY_NO_DESCENDANT", "msg": "Ab: 1/3 of the estate, 8000.00 USD."}, {"i": 12, "stage": "EXPLAIN", "rule": "MOTHER_THIRD_OF_REMAINDER", "msg": "Umm: 1/6 of the estate, 4000.00 USD."}]}, {"name": "Husband, mother, 2 full sisters", "note": "ʿAwl — the shares total eight sixths, so the base rises from 6 to 8.", "school": "Shafi'i", "estate": "24000.00 USD", "heirs": [{"n": "Husband", "a": "زوج", "c": 1}, {"n": "Mother", "a": "أم", "c": 1}, {"n": "Full sister", "a": "أخت شقيقة", "c": 2}], "kind": "AWL", "banner": "The prescribed shares add up to 4/3, which is more than the whole estate (Zawj 1/2, Umm 1/6, Ukht shaqiqah 2/3). Rather than cut anyone out, the base of the problem is raised from 6 to 8 and every share is reduced in the same proportion, so each heir keeps their relative position.", "denominator": "8", "total": "1", "allocations": [{"n": "Husband", "a": "زوج", "c": 1, "share": "3/8", "pct": 37.5, "amount": "9000.00 USD", "status": "ELIGIBLE_FIXED", "each": "9000.00", "why": "The deceased left no inheriting descendant, so the husband takes one half.", "rules": "HUSBAND_HALF_NO_DESCENDANT"}, {"n": "Mother", "a": "أم", "c": 1, "share": "1/8", "pct": 12.5, "amount": "3000.00 USD", "status": "ELIGIBLE_FIXED", "each": "3000.00", "why": "2 siblings of the deceased survive, which reduces the mother from one third to one sixth. Siblings count here even when they are themselves excluded from inheriting.", "rules": "MOTHER_SIXTH_WITH_SIBLINGS"}, {"n": "Full sister", "a": "أخت شقيقة", "c": 2, "share": "1/2", "pct": 50, "amount": "12000.00 USD", "status": "ELIGIBLE_FIXED", "each": "6000.00, 6000.00", "why": "2 full sisters survive in kalālah with no full brother, so they share two thirds.", "rules": "FULL_SISTERS_TWO_THIRDS"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 3 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Shafi'i. Inheriting descendant: false. Male descendant: false. Male ascendant: false. Siblings counted against the mother: 2."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "The deceased left no inheriting descendant, so the husband takes one half."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "MOTHER_SIXTH_WITH_SIBLINGS", "msg": "2 siblings of the deceased survive, which reduces the mother from one third to one sixth. Siblings count here even when they are themselves excluded from inheriting."}, {"i": 6, "stage": "FIXED_SHARES", "rule": "FULL_SISTERS_TWO_THIRDS", "msg": "2 full sisters survive in kalālah with no full brother, so they share two thirds."}, {"i": 7, "stage": "RESIDUARY", "rule": "", "msg": "No heir is entitled to take a residue in this case."}, {"i": 8, "stage": "SETTLEMENT", "rule": "AWL_APPLIED", "msg": "The prescribed shares add up to 4/3, which is more than the whole estate (Zawj 1/2, Umm 1/6, Ukht shaqiqah 2/3). Rather than cut anyone out, the base of the problem is raised from 6 to 8 and every share is reduced in the same proportion, so each heir keeps their relative position."}, {"i": 9, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 10, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 11, "stage": "EXPLAIN", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "Zawj: 3/8 of the estate, 9000.00 USD."}, {"i": 12, "stage": "EXPLAIN", "rule": "MOTHER_SIXTH_WITH_SIBLINGS", "msg": "Umm: 1/8 of the estate, 3000.00 USD."}, {"i": 13, "stage": "EXPLAIN", "rule": "FULL_SISTERS_TWO_THIRDS", "msg": "Ukht shaqiqah: 1/2 of the estate, 12000.00 USD."}]}, {"name": "Mother and one daughter (Hanafi)", "note": "Radd — the surplus returns to the heirs in proportion.", "school": "Hanafi", "estate": "24000.00 USD", "heirs": [{"n": "Mother", "a": "أم", "c": 1}, {"n": "Daughter", "a": "بنت", "c": 1}], "kind": "RADD", "banner": "The prescribed shares account for only 2/3 and no relative is entitled to take a remainder. Under the Hanafi school the surplus of 1/3 returns to the prescribed-share heirs in proportion to their shares.", "denominator": "4", "total": "1", "allocations": [{"n": "Mother", "a": "أم", "c": 1, "share": "1/4", "pct": 25, "amount": "6000.00 USD", "status": "ELIGIBLE_FIXED_AND_RESIDUARY", "each": "6000.00", "why": "The deceased left an inheriting descendant, so the mother takes one sixth. The surplus of 1/3 returns to the prescribed-share heirs in proportion to their shares, raising Umm to 1/4.", "rules": "MOTHER_SIXTH_WITH_DESCENDANT, RADD_APPLIED"}, {"n": "Daughter", "a": "بنت", "c": 1, "share": "3/4", "pct": 75, "amount": "18000.00 USD", "status": "ELIGIBLE_FIXED_AND_RESIDUARY", "each": "18000.00", "why": "One daughter survives with no son, so she takes one half. The surplus of 1/3 returns to the prescribed-share heirs in proportion to their shares, raising Bint to 3/4.", "rules": "DAUGHTER_HALF_SINGLE, RADD_APPLIED"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 2 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Hanafi. Inheriting descendant: true. Male descendant: false. Male ascendant: false. Siblings counted against the mother: 0."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "MOTHER_SIXTH_WITH_DESCENDANT", "msg": "The deceased left an inheriting descendant, so the mother takes one sixth."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "DAUGHTER_HALF_SINGLE", "msg": "One daughter survives with no son, so she takes one half."}, {"i": 6, "stage": "RESIDUARY", "rule": "", "msg": "No heir is entitled to take a residue in this case."}, {"i": 7, "stage": "SETTLEMENT", "rule": "RADD_APPLIED", "msg": "The prescribed shares account for only 2/3 and no relative is entitled to take a remainder. Under the Hanafi school the surplus of 1/3 returns to the prescribed-share heirs in proportion to their shares."}, {"i": 8, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 9, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 10, "stage": "EXPLAIN", "rule": "MOTHER_SIXTH_WITH_DESCENDANT", "msg": "Umm: 1/4 of the estate, 6000.00 USD."}, {"i": 11, "stage": "EXPLAIN", "rule": "DAUGHTER_HALF_SINGLE", "msg": "Bint: 3/4 of the estate, 18000.00 USD."}]}, {"name": "Mother and one daughter (Shafi'i)", "note": "Same family, different school: the surplus goes to the public treasury instead.", "school": "Shafi'i", "estate": "24000.00 USD", "heirs": [{"n": "Mother", "a": "أم", "c": 1}, {"n": "Daughter", "a": "بنت", "c": 1}], "kind": "SURPLUS_TO_TREASURY", "banner": "The prescribed shares account for 2/3 and no relative is entitled to a remainder. The Shafi'i school does not return the surplus to the heirs; the remaining 1/3 passes to the public treasury. Where no functioning treasury exists, seek a ruling on how this portion should be disposed of.", "denominator": "6", "total": "1", "allocations": [{"n": "Mother", "a": "أم", "c": 1, "share": "1/6", "pct": 16.67, "amount": "4000.00 USD", "status": "ELIGIBLE_FIXED", "each": "4000.00", "why": "The deceased left an inheriting descendant, so the mother takes one sixth.", "rules": "MOTHER_SIXTH_WITH_DESCENDANT"}, {"n": "Daughter", "a": "بنت", "c": 1, "share": "1/2", "pct": 50, "amount": "12000.00 USD", "status": "ELIGIBLE_FIXED", "each": "12000.00", "why": "One daughter survives with no son, so she takes one half.", "rules": "DAUGHTER_HALF_SINGLE"}], "treasury": "1/3 (8000.00 USD)", "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 2 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Shafi'i. Inheriting descendant: true. Male descendant: false. Male ascendant: false. Siblings counted against the mother: 0."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "MOTHER_SIXTH_WITH_DESCENDANT", "msg": "The deceased left an inheriting descendant, so the mother takes one sixth."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "DAUGHTER_HALF_SINGLE", "msg": "One daughter survives with no son, so she takes one half."}, {"i": 6, "stage": "RESIDUARY", "rule": "", "msg": "No heir is entitled to take a residue in this case."}, {"i": 7, "stage": "SETTLEMENT", "rule": "SURPLUS_TO_TREASURY", "msg": "The prescribed shares account for 2/3 and no relative is entitled to a remainder. The Shafi'i school does not return the surplus to the heirs; the remaining 1/3 passes to the public treasury. Where no functioning treasury exists, seek a ruling on how this portion should be disposed of."}, {"i": 8, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 9, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 10, "stage": "EXPLAIN", "rule": "MOTHER_SIXTH_WITH_DESCENDANT", "msg": "Umm: 1/6 of the estate, 4000.00 USD."}, {"i": 11, "stage": "EXPLAIN", "rule": "DAUGHTER_HALF_SINGLE", "msg": "Bint: 1/2 of the estate, 12000.00 USD."}]}, {"name": "Son, son's son, brother", "note": "Exclusion — the son alone shuts out both the grandson and the brother.", "school": "Hanafi", "estate": "24000.00 USD", "heirs": [{"n": "Son", "a": "ابن", "c": 1}, {"n": "Son's son", "a": "ابن الابن", "c": 1}, {"n": "Full brother", "a": "أخ شقيق", "c": 1}], "kind": "RESIDUE_DISTRIBUTED", "banner": "The prescribed shares account for 0 of the estate. The remaining 1 passes to the residuary heirs.", "denominator": "1", "total": "1", "allocations": [{"n": "Son", "a": "ابن", "c": 1, "share": "1", "pct": 100, "amount": "24000.00 USD", "status": "ELIGIBLE_RESIDUARY", "each": "24000.00", "why": "The sons take the whole remainder, divided equally between them.", "rules": "SON_RESIDUARY"}], "treasury": null, "blocked": [{"n": "Son's son", "c": 1, "by": "son", "why": "A son of the deceased survives, and the nearer descendant excludes the more remote.", "rule": "BLOCK_SONS_SON_BY_SON"}, {"n": "Full brother", "c": 1, "by": "son", "why": "Siblings inherit only in kalālah, and a male descendant survives.", "rule": "BLOCK_SIBLINGS_BY_MALE_DESCENDANT"}], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 3 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Hanafi. Inheriting descendant: true. Male descendant: true. Male ascendant: false. Siblings counted against the mother: 1."}, {"i": 3, "stage": "BLOCKING", "rule": "BLOCK_SONS_SON_BY_SON", "msg": "A son of the deceased survives, and the nearer descendant excludes the more remote."}, {"i": 4, "stage": "BLOCKING", "rule": "BLOCK_SIBLINGS_BY_MALE_DESCENDANT", "msg": "Siblings inherit only in kalālah, and a male descendant survives."}, {"i": 5, "stage": "RESIDUARY", "rule": "SON_RESIDUARY", "msg": "The sons take the whole remainder, divided equally between them."}, {"i": 6, "stage": "SETTLEMENT", "rule": "SON_RESIDUARY", "msg": "Ibn takes 1 of the remainder."}, {"i": 7, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 8, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 9, "stage": "EXPLAIN", "rule": "SON_RESIDUARY", "msg": "Ibn: 1 of the estate, 24000.00 USD."}]}, {"name": "Husband, mother, grandfather, sister", "note": "Al-Akdariyyah — the famous case that lands on a base of twenty-seven.", "school": "Hanbali", "estate": "24000.00 USD", "heirs": [{"n": "Husband", "a": "زوج", "c": 1}, {"n": "Mother", "a": "أم", "c": 1}, {"n": "Father's father", "a": "جد لأب", "c": 1}, {"n": "Full sister", "a": "أخت شقيقة", "c": 1}], "kind": "EXACT", "banner": "The prescribed shares add up to exactly the whole estate, so there is no remainder to distribute.", "denominator": "27", "total": "1", "allocations": [{"n": "Husband", "a": "زوج", "c": 1, "share": "1/3", "pct": 33.33, "amount": "8000.00 USD", "status": "ELIGIBLE_FIXED", "each": "8000.00", "why": "Al-Akdariyyah. The husband's one half is preserved through the adjustment and becomes nine parts of twenty-seven.", "rules": "AKDARIYYA_APPLIED"}, {"n": "Mother", "a": "أم", "c": 1, "share": "2/9", "pct": 22.22, "amount": "5333.33 USD", "status": "ELIGIBLE_FIXED", "each": "5333.33", "why": "Al-Akdariyyah. The mother's one third becomes six parts of twenty-seven.", "rules": "AKDARIYYA_APPLIED"}, {"n": "Father's father", "a": "جد لأب", "c": 1, "share": "8/27", "pct": 29.63, "amount": "7111.11 USD", "status": "ELIGIBLE_FIXED", "each": "7111.11", "why": "Al-Akdariyyah. The sister is first given her prescribed one half, the base of six is raised to nine, and the grandfather and sister then pool their four ninths and divide it two to one. The grandfather takes eight parts of twenty-seven.", "rules": "AKDARIYYA_APPLIED"}, {"n": "Full sister", "a": "أخت شقيقة", "c": 1, "share": "4/27", "pct": 14.81, "amount": "3555.56 USD", "status": "ELIGIBLE_FIXED", "each": "3555.56", "why": "Al-Akdariyyah. After pooling with the grandfather and dividing two to one, the sister takes four parts of twenty-seven.", "rules": "AKDARIYYA_APPLIED"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 4 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Hanbali. Inheriting descendant: false. Male descendant: false. Male ascendant: true. Siblings counted against the mother: 1."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "DERIVE_FACTS", "rule": "", "msg": "The paternal grandfather survives alongside siblings, and the Hanbali school has him share with them rather than exclude them."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "The deceased left no inheriting descendant, so the husband takes one half."}, {"i": 6, "stage": "FIXED_SHARES", "rule": "MOTHER_THIRD", "msg": "No descendant and fewer than two siblings survive, so the mother takes one third."}, {"i": 7, "stage": "SETTLEMENT", "rule": "AKDARIYYA_APPLIED", "msg": "Al-Akdariyyah. The husband's one half is preserved through the adjustment and becomes nine parts of twenty-seven."}, {"i": 8, "stage": "SETTLEMENT", "rule": "AKDARIYYA_APPLIED", "msg": "Al-Akdariyyah. The mother's one third becomes six parts of twenty-seven."}, {"i": 9, "stage": "SETTLEMENT", "rule": "AKDARIYYA_APPLIED", "msg": "Al-Akdariyyah. The sister is first given her prescribed one half, the base of six is raised to nine, and the grandfather and sister then pool their four ninths and divide it two to one. The grandfather takes eight parts of twenty-seven."}, {"i": 10, "stage": "SETTLEMENT", "rule": "AKDARIYYA_APPLIED", "msg": "Al-Akdariyyah. After pooling with the grandfather and dividing two to one, the sister takes four parts of twenty-seven."}, {"i": 11, "stage": "SETTLEMENT", "rule": "SHARES_EXACTLY_COMPLETE", "msg": "The prescribed shares add up to exactly the whole estate, so there is no remainder to distribute."}, {"i": 12, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 13, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 14, "stage": "EXPLAIN", "rule": "AKDARIYYA_APPLIED", "msg": "Zawj: 1/3 of the estate, 8000.00 USD."}, {"i": 15, "stage": "EXPLAIN", "rule": "AKDARIYYA_APPLIED", "msg": "Umm: 2/9 of the estate, 5333.33 USD."}, {"i": 16, "stage": "EXPLAIN", "rule": "AKDARIYYA_APPLIED", "msg": "Jadd: 8/27 of the estate, 7111.11 USD."}, {"i": 17, "stage": "EXPLAIN", "rule": "AKDARIYYA_APPLIED", "msg": "Ukht shaqiqah: 4/27 of the estate, 3555.56 USD."}]}, {"name": "Husband, mother, 2 maternal brothers, full brother", "note": "Al-Mushtarakah — the full brother joins the maternal third under Maliki and Shafi'i.", "school": "Shafi'i", "estate": "24000.00 USD", "heirs": [{"n": "Husband", "a": "زوج", "c": 1}, {"n": "Mother", "a": "أم", "c": 1}, {"n": "Half-brother (same mother)", "a": "أخ لأم", "c": 2}, {"n": "Full brother", "a": "أخ شقيق", "c": 1}], "kind": "EXACT", "banner": "The prescribed shares add up to exactly the whole estate, so there is no remainder to distribute.", "denominator": "18", "total": "1", "allocations": [{"n": "Husband", "a": "زوج", "c": 1, "share": "1/2", "pct": 50, "amount": "12000.00 USD", "status": "ELIGIBLE_FIXED", "each": "12000.00", "why": "The deceased left no inheriting descendant, so the husband takes one half.", "rules": "HUSBAND_HALF_NO_DESCENDANT"}, {"n": "Mother", "a": "أم", "c": 1, "share": "1/6", "pct": 16.67, "amount": "4000.00 USD", "status": "ELIGIBLE_FIXED", "each": "4000.00", "why": "3 siblings of the deceased survive, which reduces the mother from one third to one sixth. Siblings count here even when they are themselves excluded from inheriting.", "rules": "MOTHER_SIXTH_WITH_SIBLINGS"}, {"n": "Half-brother (same mother)", "a": "أخ لأم", "c": 2, "share": "2/9", "pct": 22.22, "amount": "5333.34 USD", "status": "ELIGIBLE_FIXED", "each": "2666.67, 2666.67", "why": "Al-Mushtarakah. The prescribed shares would leave the full brothers — the closest male relatives — with nothing. Under the Shafi'i school they join the maternal siblings in the one third instead, and all 3 of them share it equally.", "rules": "MUSHTARAKA_APPLIED"}, {"n": "Full brother", "a": "أخ شقيق", "c": 1, "share": "1/9", "pct": 11.11, "amount": "2666.66 USD", "status": "ELIGIBLE_FIXED", "each": "2666.66", "why": "Al-Mushtarakah. The prescribed shares would leave the full brothers — the closest male relatives — with nothing. Under the Shafi'i school they join the maternal siblings in the one third instead, and all 3 of them share it equally.", "rules": "MUSHTARAKA_APPLIED"}], "treasury": null, "blocked": [], "trace": [{"i": 1, "stage": "VALIDATE", "rule": "", "msg": "Input accepted: 4 kinds of relative, estate 24000.00 USD."}, {"i": 2, "stage": "DERIVE_FACTS", "rule": "", "msg": "Rule set Shafi'i. Inheriting descendant: false. Male descendant: false. Male ascendant: false. Siblings counted against the mother: 3."}, {"i": 3, "stage": "BLOCKING", "rule": "", "msg": "No relative is excluded by a nearer heir."}, {"i": 4, "stage": "FIXED_SHARES", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "The deceased left no inheriting descendant, so the husband takes one half."}, {"i": 5, "stage": "FIXED_SHARES", "rule": "MOTHER_SIXTH_WITH_SIBLINGS", "msg": "3 siblings of the deceased survive, which reduces the mother from one third to one sixth. Siblings count here even when they are themselves excluded from inheriting."}, {"i": 6, "stage": "FIXED_SHARES", "rule": "MATERNAL_SIBLINGS_THIRD", "msg": "2 maternal siblings survive and share one third equally; unlike other heirs, brothers and sisters on the mother's side take the same amount."}, {"i": 7, "stage": "FIXED_SHARES", "rule": "MUSHTARAKA_APPLIED", "msg": "Al-Mushtarakah. The prescribed shares would leave the full brothers — the closest male relatives — with nothing. Under the Shafi'i school they join the maternal siblings in the one third instead, and all 3 of them share it equally."}, {"i": 8, "stage": "FIXED_SHARES", "rule": "MUSHTARAKA_APPLIED", "msg": "Al-Mushtarakah. The prescribed shares would leave the full brothers — the closest male relatives — with nothing. Under the Shafi'i school they join the maternal siblings in the one third instead, and all 3 of them share it equally."}, {"i": 9, "stage": "SETTLEMENT", "rule": "SHARES_EXACTLY_COMPLETE", "msg": "The prescribed shares add up to exactly the whole estate, so there is no remainder to distribute."}, {"i": 10, "stage": "NORMALIZE", "rule": "", "msg": "Verified: every share taken together is exactly the whole estate."}, {"i": 11, "stage": "MONEY", "rule": "", "msg": "Converted to money: 2400000 of 2400000 minor units allocated, with nothing lost to rounding."}, {"i": 12, "stage": "EXPLAIN", "rule": "HUSBAND_HALF_NO_DESCENDANT", "msg": "Zawj: 1/2 of the estate, 12000.00 USD."}, {"i": 13, "stage": "EXPLAIN", "rule": "MOTHER_SIXTH_WITH_SIBLINGS", "msg": "Umm: 1/6 of the estate, 4000.00 USD."}, {"i": 14, "stage": "EXPLAIN", "rule": "MUSHTARAKA_APPLIED", "msg": "Akh li-umm: 2/9 of the estate, 5333.34 USD."}, {"i": 15, "stage": "EXPLAIN", "rule": "MUSHTARAKA_APPLIED", "msg": "Akh shaqiq: 1/9 of the estate, 2666.66 USD."}]}, {"name": "Grandfather, full brother, paternal brother", "note": "Refused — al-muʿāddah is contested, so the app declines to guess.", "school": "Shafi'i", "estate": "24000.00 USD", "heirs": [{"n": "Father's father", "a": "جد لأب", "c": 1}, {"n": "Full brother", "a": "أخ شقيق", "c": 1}, {"n": "Half-brother (same father)", "a": "أخ لأب", "c": 1}], "kind": "REVIEW", "banner": "When the paternal grandfather coexists with full siblings *and* paternal siblings, the schools that let him share apply al-muʿāddah: the paternal siblings are counted against him in the division and then hand their portion to the full siblings. The variants are not implemented in this version; refer this case for a ruling.", "reviewTitle": "Grandfather together with both full and paternal siblings", "allocations": [], "blocked": [], "trace": [], "treasury": null, "denominator": "", "total": ""}];
+const STATUS = {
+  ELIGIBLE_FIXED:"Fixed share", ELIGIBLE_RESIDUARY:"Remainder",
+  ELIGIBLE_FIXED_AND_RESIDUARY:"Fixed share + remainder",
+  BLOCKED:"Excluded", EXCLUDED_NO_RESIDUE:"Nothing left"
+};
+const TITLES = {
+  EXACT:"The shares came to exactly the whole estate",
+  RESIDUE_DISTRIBUTED:"The remainder passed to the residuary heirs",
+  AWL:"\u02BFAwl was applied \u2014 every share was reduced proportionally",
+  RADD:"Radd was applied \u2014 the surplus returned to the heirs",
+  SURPLUS_TO_TREASURY:"Part of the estate passes to the public treasury",
+  REVIEW:"This case needs a scholar"
+};
+const WARN = ["AWL","RADD","SURPLUS_TO_TREASURY","REVIEW"];
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const list = document.getElementById('caselist');
+CASES.forEach((c,i) => {
+  const b = document.createElement('button');
+  b.className = 'casebtn'; b.type = 'button';
+  b.setAttribute('aria-pressed', i===0);
+  b.innerHTML = '<b>' + (i+1) + '. ' + esc(c.name) + '</b><span>' + esc(c.note) + '</span>';
+  b.onclick = () => { render(i); [...list.children].forEach((x,j)=>x.setAttribute('aria-pressed', i===j)); };
+  list.appendChild(b);
+});
+
+function render(i){
+  const c = CASES[i];
+  document.getElementById('school').textContent = c.school;
+  let h = '';
+
+  h += '<div class="note"><strong>Surviving relatives</strong><div class="heirchips">' +
+    c.heirs.map(x => '<span class="heirchip">' + esc(x.n) + (x.c>1 ? ' &times;'+x.c : '') + ' &middot; ' + esc(x.a) + '</span>').join('') +
+    '</div></div>';
+
+  h += '<div class="banner ' + (WARN.includes(c.kind)?'b-warn':'b-ok') + '"><b>' +
+    esc(TITLES[c.kind] || c.kind) + '</b><p>' + esc(c.banner) + '</p></div>';
+
+  if (c.kind === 'REVIEW') {
+    h += '<div class="card"><div class="name">' + esc(c.reviewTitle) + '</div>' +
+      '<p class="why">The app will not guess at a distribution the scholars of this school settle in more than one way.</p></div>';
+    document.getElementById('screen').innerHTML = h;
+    return;
+  }
+
+  h += '<div class="sec">Who receives what</div><p class="secsub">Shares are shown as exact fractions, never rounded decimals.</p>';
+  c.allocations.forEach(a => {
+    h += '<div class="card"><div class="row"><div><div class="name">' + esc(a.n) +
+      (a.c>1 ? ' ('+a.c+')' : '') + '</div><div class="ar">' + esc(a.a) + '</div></div>' +
+      '<span class="pill">' + esc(STATUS[a.status]||a.status) + '</span></div>' +
+      '<div class="figs"><span class="frac">' + esc(a.share) + '</span><span class="amt">' + esc(a.amount) + '</span></div>' +
+      '<div class="pct">' + a.pct + '% of the estate</div>' +
+      '<div class="bar"><i style="width:' + Math.min(100,a.pct) + '%"></i></div>' +
+      (a.c>1 ? '<div class="each">Each person: ' + esc(a.each) + '</div>' : '') +
+      '<details><summary>Why?</summary><div class="why">' + esc(a.why) +
+      '</div><div class="rules">' + esc(a.rules) + '</div></details></div>';
+  });
+
+  if (c.treasury) {
+    h += '<div class="card"><div class="name">Public treasury (bayt al-m&#257;l)</div>' +
+      '<div class="kv"><span>Share and amount</span><span>' + esc(c.treasury) + '</span></div>' +
+      '<p class="why">Under this school the surplus is not returned to the heirs. Ask a scholar how it should be handled where no public treasury operates.</p></div>';
+  }
+
+  if (c.blocked.length) {
+    h += '<div class="sec">Relatives who receive nothing</div><p class="secsub">Listed here rather than left out, with the reason for each.</p>';
+    c.blocked.forEach(b => {
+      h += '<div class="card"><div class="row"><div><div class="name">' + esc(b.n) + ' (' + b.c + ')</div>' +
+        '<div class="ar">Excluded by ' + esc(b.by) + '</div></div><span class="pill exc">Excluded</span></div>' +
+        '<details><summary>Why?</summary><div class="why">' + esc(b.why) + '</div>' +
+        '<div class="rules">' + esc(b.rule) + '</div></details></div>';
+    });
+  }
+
+  h += '<div class="sec">Totals</div><p class="secsub">The check that matters: everything must add up to the whole estate.</p><div class="card">' +
+    '<div class="kv"><span>Sum of all shares</span><span>' + esc(c.total) + '</span></div>' +
+    '<div class="kv"><span>Common denominator</span><span>' + esc(c.denominator) + '</span></div>' +
+    '<div class="kv"><span>Distributable estate</span><span>' + esc(c.estate) + '</span></div>' +
+    '<div class="kv"><span>Rule set</span><span>' + esc(c.school) + ' 1.0.0</span></div></div>';
+
+  h += '<div class="sec">Calculation trace</div><p class="secsub">Every step the engine took, in order. Off by default; enabled in Settings.</p><div class="card">';
+  c.trace.forEach(t => {
+    h += '<div class="trace"><div class="h">' + t.i + '. ' + esc(t.stage) + (t.rule ? ' &middot; ' + esc(t.rule) : '') +
+      '</div><div>' + esc(t.msg) + '</div></div>';
+  });
+  h += '</div>';
+
+  document.getElementById('screen').innerHTML = h;
+}
+render(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Saved calculations and the database are excluded from cloud backup and device-to-device transfer.
+    A family's estate details should not travel to a Google account because someone changed phones.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="faraid.db" />
+        <exclude domain="sharedpref" />
+        <exclude domain="file" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="faraid.db" />
+        <exclude domain="file" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Almirath</string>
+    <string name="go_back">Go back</string>
+    <string name="splash_arabic">الميراث</string>
+    <string name="splash_latin">Almirath</string>
+    <string name="splash_tagline">Islamic inheritance</string>
+    <string name="learn_title">How the shares work</string>
+    <string name="learn_intro">These notes follow the same rule catalog the calculator implements. Nothing here is generated separately from the engine.</string>
+    <string name="learn_topic_of">%1$d of %2$d</string>
+    <string name="learn_1_title">The order things happen in</string>
+    <string name="learn_1_body">Debts and funeral costs are paid first, then any bequest, up to a third of what is left. Only what remains after that is divided by these rules. The calculator asks for that final figure, not for the total estate.</string>
+    <string name="learn_2_title">Fixed shares and the remainder</string>
+    <string name="learn_2_body">Some relatives have a share named in the Qur\'an — a half, a quarter, an eighth, a third, two thirds, a sixth. Everyone else inherits by being the closest surviving male line, taking whatever is left after the named shares are paid. Many relatives can do both.</string>
+    <string name="learn_3_title">Why someone can receive nothing</string>
+    <string name="learn_3_body">A nearer relative can exclude a more distant one entirely. A son excludes his own son\'s children and every brother of the deceased. The father excludes every brother and sister. Being excluded is not an oversight, and the app always names who did it.</string>
+    <string name="learn_4_title">When the shares add up to more than the estate</string>
+    <string name="learn_4_body">Sometimes the named fractions total more than one — a husband\'s half plus two sisters\' two thirds is seven sixths. Rather than choosing who to cut, every share is reduced in the same proportion. This is called ʿawl, and it goes back to a ruling of ʿUmar.</string>
+    <string name="learn_5_title">When they add up to less</string>
+    <string name="learn_5_body">If the named shares leave a surplus and nobody is entitled to the remainder, the Hanafi and Hanbali schools return it to the same heirs in proportion — never to a spouse. The Maliki and Shafi\'i schools classically send it to the public treasury instead.</string>
+    <string name="learn_6_title">Where the schools differ</string>
+    <string name="learn_6_body">The four schools agree on nearly all of this. They part company on the grandfather competing with brothers, on the return of a surplus, on whether the father excludes his own mother, and on a case called al-Mushtarakah. The app tells you when your case is one of these, and refuses to guess when even one school has no settled answer.</string>
+</resources>

@@ -50,3 +50,5 @@ Play will run pre-launch checks. Common first-time flags this app should already
 - 16 KB page size (no native libraries)
 
 Each later release: raise `versionCode` by 1 in `app/build.gradle.kts`, then `bundleRelease` again.
+
+iOS App Store and security notes: [Almirath-iOS](https://github.com/ZeeshanHKhan/Almirath-iOS).

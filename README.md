@@ -11,6 +11,8 @@ The engine is the product. The Android app is a way to reach it.
 
 Play Console steps, listing copy, and the privacy policy: **[`play/PLAY_CONSOLE.md`](play/PLAY_CONSOLE.md)**.
 
+iOS app and App Store steps: **[Almirath-iOS](https://github.com/ZeeshanHKhan/Almirath-iOS)** (security and publishing are in that README).
+
 ---
 
 ## Status of this repository
@@ -171,7 +173,8 @@ them, so a domain reviewer can see what moved without reading Kotlin.
 4. **Room migrations** — never add `fallbackToDestructiveMigration()`. Losing a family's saved
    calculations on an app update is not an acceptable failure mode.
 5. **Privacy** — the manifest has no INTERNET permission and backup is disabled. Keep it that way.
-   Store listing copy and the public privacy policy are in [`play/`](play/).
+   Store listing copy and the public privacy policy are in [`play/`](play/). Store-signing
+   notes: [Almirath-iOS README](https://github.com/ZeeshanHKhan/Almirath-iOS#security-play-and-app-store).
 
 ---
 
